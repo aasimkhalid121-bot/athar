@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>أثَر | عالم الكتب والكلمات</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav id="sidebar">
+  <div class="logo"><span>أثر</span></div>
+  <button onclick="showSection('home')">🏠 الرئيسية</button>
+  <button onclick="showSection('books')">📚 اكتشف كتبك</button>
+  <button onclick="showSection('shelf')">🪵 رفّ أثرك</button>
+  <button onclick="showSection('add')">➕ إضافة كتاب</button>
+  <button id="themeBtn" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+  <button onclick="showSection('account')">👤 حسابي</button>
+</nav>  
+
+  
+    <!-- الصفحة الرئيسية -->
+   <section id="home" class="hero">
+    <h1>مرحبًا بك في أثر</h1>
+    <p class="tagline">حيث تبدأ رحلتك مع الكتب</p>
+
+    <div class="search-box">
+    <input id="searchInput" type="text" autocomplete="off" placeholder="ابحث عن اثرك.." oninput="searchBooks()" onkeydown="if(event.key==='Enter') showSection('books')">
+        <span>🔍</span>
+            <div id="searchSuggestions"></div>
+    </div>
+
+    <div class="home-banner">
+        <h2>اثر جديد ينتظرك</h2>
+      <a href="#books" onclick="showSection('books'); return false;" class="banner-btn">اكتشف الآن ←</a>
+    </div>
+        <h2 class="home-title">الأقسام</h2>
+    <div class="categories">
+      <span class="active" onclick="filterBooks('الكل', this)">الكل</span>
+<span onclick="filterBooks('روايات', this)">روايات</span>
+<span onclick="filterBooks('تاريخ', this)">تاريخ</span>
+<span onclick="filterBooks('فلسفة', this)">فلسفة</span>
+<span onclick="filterBooks('شعر', this)">شعر</span>
+    </div>
+
+    <h2 class="home-title">أحدث الاثار المضافه</h2>
+    <div class="latest-books" id="latestBooks">
+</div>
+</section>
+    <!-- قسم الكتب -->
+    <section id="books" class="section">
+
+        <h1>اكتشف الكتب</h1>
+
+        <p>عالم من الاثار ينتظرك هنا.</p>
+
+       <div class="books" id="discoverBooks">
+
+        </div>
+
+    </section>
+
+    <!-- مكتبتي -->
+    <section id="shelf" class="section">
+
+        <h2 id="shelfTitle">رفّ أثرك</h2>
+
+        
+      <div id="myLibrary"></div>
+<div id="shelfPlaque"></div>
+    </section>
+    <section id="reader" class="section" style="display:none">
+        <img id="readerCover" style="width:100%;max-width:320px;display:block;margin:0 auto 16px;border-radius:12px">
+  <h2 id="readerTitle"></h2>
+  <p id="readerAuthor"></p>
+  <p id="readerAbout"></p>
+  <div id="readerContent"></div>
+<button class="side-arrow right-arrow" onclick="prevPage()">›</button>
+<button class="side-arrow left-arrow" onclick="nextPage()">‹</button>
+<div id="pageInfo"></div>
+  <button onclick="closeReader()">إغلاق الكتاب</button>
+</section>
+
+    <!-- حساب المستخدم -->
+    <section id="add" class="section">
+  <h2>إضافة كتاب</h2>
+  <input id="bookTitle" placeholder="اسم الكتاب">
+  <input id="bookAuthor" placeholder="اسم الكاتب">
+  <input id="bookPages" type="number" placeholder="عدد الصفحات">
+    <select id="bookCategory">
+    <option value="روايات">روايات</option>
+    <option value="تاريخ">تاريخ</option>
+    <option value="فلسفة">فلسفة</option>
+    <option value="شعر">شعر</option>
+  </select>
+  <textarea id="bookAbout" placeholder="نبذة عن الكتاب"></textarea>
+  <textarea id="bookContent" placeholder="اكتب محتوى الكتاب هنا..."></textarea>
+  <input id="bookCover" type="file" accept="image/*">
+  <button onclick="addBook()">أضف للرف</button>
+</section> 
+    <section id="account" class="section">
+
+        <h2>حسابي</h2>
+
+        <div class="profile-card">
+
+            <div class="avatar">أ</div>
+
+            <h3>قارئ أثَر</h3>
+
+            <p>رحلتي بين الكتب والكلمات</p>
+
+            <div class="points">
+                ⭐ 120 نقطة
+            </div>
+
+            <div class="badge">
+                🏅 قارئ جديد
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- نهاية الصفحة -->
+    <footer>
+
+        <h2>أثَر</h2>
+
+        <p>بعض الأماكن لا تُزار... تُروى</p>
+
+        <p>أثر © 2026</p>
+
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>

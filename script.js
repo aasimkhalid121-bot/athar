@@ -1,3 +1,13 @@
+const firebaseConfig = {
+  apiKey: "AIzaSyAA9LaR_y5c_llkIaZ3H-RYTHUgnQ5CBMo",
+  authDomain: "athar-e693a.firebaseapp.com",
+  projectId: "athar-e693a",
+  storageBucket: "athar-e693a.firebasestorage.app",
+  messagingSenderId: "109992277478",
+  appId: "1:109992277478:web:09355d34445b484e125227"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
 function showSection(id) {
   document.querySelectorAll('.section, #home').forEach(s => s.style.display = 'none');
   document.getElementById(id).style.display = 'block';
@@ -79,6 +89,7 @@ function addBook() {
       document.querySelector("#add button").textContent = "أضف للرف";
     } else {
       books.push({ title, author, about, content, cover, category, owner: myId });
+            db.collection("books").add({ title, author, about, content, cover, category, owner: myId, status: "pending", createdAt: Date.now() }).then(() => alert("وصل كتابك، بيظهر للكل بعد موافقة صاحب أثر ✅")).catch(() => alert("ما قدرنا نرسل الكتاب، تأكد من النت"));
     }
     saveUserBooks(books);
     chooseBook(title + (author ? " - " + author : ""));
@@ -753,3 +764,22 @@ renderUserBooks();
 renderContinue();
 renderGoal();
 showSection("home");
+
+/* جلب الكتب المعتمدة من Firebase */
+db.collection("books").where("status", "==", "approved").onSnapshot(snap => {
+  let books = getUserBooks().filter(b => !b.remoteId);
+  snap.forEach(doc => {
+    const d = doc.data();
+    if (!books.some(b => b.title === d.title && b.owner === d.owner))
+      books.push({ ...d, id: doc.id, remoteId: doc.id });
+  });
+  saveUserBooks(books);
+  books.forEach(b => {
+    const n = b.title + (b.author ? " - " + b.author : "");
+    if (!library.includes(n)) library.push(n);
+  });
+  showLibrary();
+  renderUserBooks();
+  renderContinue();
+}, e => console.log("Firebase:", e));
+
